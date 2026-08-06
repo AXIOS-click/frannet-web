@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import {
   Gauge,
   ShieldCheck,
@@ -58,8 +59,8 @@ const features: Feature[] = [
   },
   {
     icon: Globe2,
-    title: 'Cobertura nacional',
-    desc: 'Presencia en las 24 provincias del Ecuador, desde la Costa hasta la Amazonía.',
+    title: 'Cobertura en expansión',
+    desc: 'Ampliamos nuestra red de fibra óptica provincia por provincia en el Ecuador.',
     span: 'lg:col-span-2',
     image: '/3d/globe.png',
   },
@@ -126,10 +127,13 @@ export function Features() {
 
               {/* floating 3D visual */}
               {f.image ? (
-                <img
+                <Image
                   src={f.image || '/placeholder.svg'}
                   alt=""
                   aria-hidden
+                  width={1024}
+                  height={1024}
+                  sizes={isDark ? '(max-width: 768px) 160px, 208px' : '96px'}
                   className={`pointer-events-none absolute select-none drop-shadow-[0_24px_36px_rgba(8,25,35,0.22)] will-change-transform ${
                     isDark
                       ? 'bottom-4 right-4 w-40 animate-[float_5s_ease-in-out_infinite] md:w-52'

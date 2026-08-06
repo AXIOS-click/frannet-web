@@ -2,16 +2,17 @@
 
 import Link from 'next/link'
 import { motion } from 'motion/react'
+import type { Variants } from 'motion/react'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import { HeroScene } from './hero-scene'
 import { whatsappUrl } from '@/lib/site-config'
 import { WhatsAppGlyph } from '@/components/whatsapp-button'
 
-const container = {
+const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
 }
-const item = {
+const item: Variants = {
   hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
 }
@@ -47,17 +48,17 @@ export function Hero() {
             variants={item}
             className="mt-6 text-balance font-sans text-5xl font-extrabold uppercase leading-[0.92] tracking-tight text-secondary md:text-7xl lg:text-8xl"
           >
-            Tu mundo,
+            Internet de fibra,
             <br />
-            <span className="brand-gradient-text">más rápido.</span>
+            <span className="brand-gradient-text">óptica y rápida.</span>
           </motion.h1>
 
           <motion.p
             variants={item}
             className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground"
           >
-            Fibra óptica simétrica, estabilidad real y soporte 24/7. Vive el internet que te conecta
-            al mundo, sin límites.
+            Planes de internet de fibra óptica, estabilidad real, WiFi 6 y soporte 24/7. Consulta
+            la cobertura Frannet disponible en tu provincia.
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
@@ -83,7 +84,7 @@ export function Hero() {
             {[
               { value: '1 Gbps', label: 'Velocidad máx.' },
               { value: '24/7', label: 'Soporte técnico' },
-              { value: '99.9%', label: 'Disponibilidad' },
+              { value: 'WiFi 6', label: 'Tecnología incluida' },
             ].map((stat) => (
               <div key={stat.label}>
                 <p className="text-2xl font-bold text-secondary">{stat.value}</p>

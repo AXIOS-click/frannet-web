@@ -1,5 +1,6 @@
 'use client'
 
+import { getImageProps } from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { GlobeCanvas } from './home/hero-globe'
@@ -12,6 +13,13 @@ export function IntroReveal() {
   const [show, setShow] = useState(false)
   const [fly, setFly] = useState<Fly | null>(null)
   const logoRef = useRef<HTMLImageElement>(null)
+  const { props: logoImageProps } = getImageProps({
+    src: '/brand/frannet-icon.png',
+    alt: 'Frannet',
+    width: 830,
+    height: 855,
+    sizes: '96px',
+  })
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -88,8 +96,12 @@ export function IntroReveal() {
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-6 text-center">
             <motion.img
               ref={logoRef}
-              src="/brand/frannet-icon.png"
-              alt="Frannet"
+              src={logoImageProps.src}
+              srcSet={logoImageProps.srcSet}
+              sizes={logoImageProps.sizes}
+              width={logoImageProps.width}
+              height={logoImageProps.height}
+              alt={logoImageProps.alt}
               className="h-20 w-auto md:h-24"
               initial={{ scale: 0.6, opacity: 0, y: 8 }}
               animate={

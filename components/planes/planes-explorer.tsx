@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Link from 'next/link'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, MapPin, Star } from 'lucide-react'
 import { EcuadorMap } from './ecuador-map'
@@ -10,6 +11,7 @@ import {
   getPlansForProvince,
   getProvince,
 } from '@/lib/plans'
+import { toSlug } from '@/lib/plan-pages'
 import { whatsappUrl } from '@/lib/site-config'
 import { WhatsAppGlyph } from '@/components/whatsapp-button'
 
@@ -20,7 +22,7 @@ const LEGEND = [
 
 export function PlanesExplorer() {
   const availableProvinces = getAvailableProvinces()
-  const [selected, setSelected] = useState<string | null>('Pichincha')
+  const [selected, setSelected] = useState<string | null>(availableProvinces[0]?.key ?? null)
   const province = selected ? getProvince(selected) : null
   const plans = useMemo(() => (selected ? getPlansForProvince(selected) : []), [selected])
 
@@ -166,6 +168,12 @@ export function PlanesExplorer() {
                         <WhatsAppGlyph className="h-4 w-4" />
                         Contrata ahora
                       </a>
+                      <Link
+                        href={`/planes/${toSlug(province.label)}/${toSlug(plan.name)}`}
+                        className="mt-3 inline-flex w-full items-center justify-center text-sm font-semibold text-primary hover:underline"
+                      >
+                        Ver todos los detalles en {province.label}
+                      </Link>
                     </motion.div>
                   ))}
                 </div>

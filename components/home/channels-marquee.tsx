@@ -105,7 +105,9 @@ export function ChannelsMarquee() {
       { opacity: [0, 1], translateX: [-12, 0], duration: 450, ease: 'out(3)' },
       '-=350',
     )
-    return () => tl.revert()
+    return () => {
+      tl.revert()
+    }
   }, [active])
 
   const hoverIn = (e: React.MouseEvent<HTMLButtonElement>) => {

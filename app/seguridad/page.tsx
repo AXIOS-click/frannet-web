@@ -2,12 +2,31 @@ import type { Metadata } from 'next'
 import { ShieldCheck, Lock, Wifi, KeyRound, AlertTriangle, Eye } from 'lucide-react'
 import { FaqAccordion, type FaqItem } from '@/components/faq-accordion'
 import { Reveal, RevealGroup, RevealItem } from '@/components/reveal'
+import { JsonLd } from '@/components/seo/json-ld'
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/seo'
+import { emailUrl, phoneUrl, siteConfig } from '@/lib/site-config'
 
-export const metadata: Metadata = {
-  title: 'Seguridad | Frannet',
-  description:
-    'Recomendaciones y respuestas sobre seguridad en tu conexión de internet Frannet: WiFi, contraseñas, phishing y protección de tu red.',
-}
+const securityTitle = 'Seguridad para tu red WiFi e internet'
+const securityDescription =
+  'Protege tu internet Frannet con consejos sobre seguridad WiFi, contraseñas, phishing, control parental y cuidado de tus dispositivos conectados.'
+
+export const metadata: Metadata = buildPageMetadata({
+  title: securityTitle,
+  description: securityDescription,
+  path: '/seguridad',
+  keywords: [
+    'seguridad WiFi',
+    'proteger red de internet',
+    'contraseña segura router',
+    'evitar phishing Ecuador',
+    'seguridad internet Frannet',
+  ],
+})
 
 const tips = [
   {
@@ -66,8 +85,20 @@ const faqs: FaqItem[] = [
 ]
 
 export default function SeguridadPage() {
+  const contactPhoneUrl = phoneUrl()
+
   return (
     <div className="pt-24 md:pt-32">
+      <JsonLd
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: 'Inicio', path: '/' },
+            { name: 'Seguridad', path: '/seguridad' },
+          ]),
+          buildWebPageJsonLd(securityTitle, securityDescription, '/seguridad'),
+          buildFaqJsonLd(faqs),
+        ]}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden bg-secondary text-secondary-foreground">
         <div
@@ -133,8 +164,22 @@ export default function SeguridadPage() {
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
             <p className="text-sm leading-relaxed text-secondary">
               ¿Detectaste actividad sospechosa o un intento de fraude a nombre de Frannet?
-              Repórtalo a nuestro equipo de soporte 24/7 al <strong>1800 FRANNET</strong> o escribe
-              a <strong>seguridad@frannet.ec</strong>.
+              Repórtalo a nuestro equipo de soporte 24/7 al{' '}
+              {contactPhoneUrl ? (
+                <a href={contactPhoneUrl} className="font-bold text-primary hover:underline">
+                  {siteConfig.contact.phoneDisplay}
+                </a>
+              ) : (
+                <strong>{siteConfig.contact.phoneDisplay}</strong>
+              )}{' '}
+              o escribe a{' '}
+              <a
+                href={emailUrl(siteConfig.contact.securityEmail)}
+                className="font-bold text-primary hover:underline"
+              >
+                {siteConfig.contact.securityEmail}
+              </a>
+              .
             </p>
           </div>
         </Reveal>

@@ -33,7 +33,7 @@ export function WhatsAppButton() {
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
     >
       <span className="pointer-events-none hidden max-w-0 overflow-hidden whitespace-nowrap rounded-full bg-secondary px-0 py-2 text-sm font-medium text-secondary-foreground opacity-0 shadow-lg transition-all duration-300 group-hover:max-w-xs group-hover:px-4 group-hover:opacity-100 md:block">
-        {siteConfig.whatsappTooltip}
+        {siteConfig.contact.whatsappTooltip}
       </span>
       <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.7)] transition-transform group-hover:scale-105">
         <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-40" />

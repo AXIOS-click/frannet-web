@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { MapPin, ArrowRight } from 'lucide-react'
 import { getAvailableProvinces } from '@/lib/plans'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { toSlug } from '@/lib/plan-pages'
 
 export function ProvincesList() {
   const root = useRef<HTMLDivElement>(null)
@@ -37,7 +38,7 @@ export function ProvincesList() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-sm font-medium text-primary">
             <MapPin className="h-4 w-4" />
-            Cobertura nacional
+            Cobertura por provincia
           </span>
           <h2 className="mt-4 text-balance text-3xl font-bold tracking-tight text-secondary md:text-4xl">
             Provincias donde estamos disponibles
@@ -57,20 +58,26 @@ export function ProvincesList() {
           <li
             key={p.key}
             data-prov
-            className="group flex items-center gap-3 rounded-xl border border-border bg-background px-5 py-4 transition-colors hover:border-primary hover:bg-accent"
+            className="group rounded-xl border border-border bg-background transition-colors hover:border-primary hover:bg-accent"
           >
-            <span className="flex h-2.5 w-2.5 flex-none">
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+            <Link
+              href={`/planes/${toSlug(p.label)}`}
+              className="flex items-center gap-3 px-5 py-4"
+              aria-label={`Ver planes de internet en ${p.label}`}
+            >
+              <span className="flex h-2.5 w-2.5 flex-none">
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+                </span>
               </span>
-            </span>
-            <span className="flex-1">
-              <span className="block text-[15px] font-semibold text-secondary">{p.label}</span>
-              <span className="block text-xs text-muted-foreground">{p.capital}</span>
-            </span>
-            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-              Disponible
-            </span>
+              <span className="flex-1">
+                <span className="block text-[15px] font-semibold text-secondary">{p.label}</span>
+                <span className="block text-xs text-muted-foreground">
+                  Planes de fibra óptica · {p.capital}
+                </span>
+              </span>
+              <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1" />
+            </Link>
           </li>
         ))}
       </ul>

@@ -58,7 +58,7 @@ export const PROVINCES: ProvinceInfo[] = [
  *  y se pueden seleccionar en el mapa.
  * ============================================================
  */
-export const AVAILABLE_PROVINCES: string[] = ['Pichincha', 'Guayas']
+export const AVAILABLE_PROVINCES: string[] = ['Morona Santiago', 'Zamora Chinchipe']
 
 /**
  * ============================================================
@@ -70,7 +70,7 @@ export const AVAILABLE_PROVINCES: string[] = ['Pichincha', 'Guayas']
  * ============================================================
  */
 export const PROVINCE_PLANS: Record<string, Plan[]> = {
-  Pichincha: [
+  'Morona Santiago': [
     {
       name: 'Frannet Hogar',
       speed: 300,
@@ -91,7 +91,7 @@ export const PROVINCE_PLANS: Record<string, Plan[]> = {
       perks: ['WiFi 6 mesh x2', 'IP fija opcional', 'Streaming ilimitado', 'Técnico dedicado'],
     },
   ],
-  Guayas: [
+  'Zamora Chinchipe': [
     {
       name: 'Frannet Hogar',
       speed: 250,

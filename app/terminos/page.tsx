@@ -1,12 +1,20 @@
 import type { Metadata } from 'next'
 import { FileText } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
+import { JsonLd } from '@/components/seo/json-ld'
+import { buildBreadcrumbJsonLd, buildPageMetadata, buildWebPageJsonLd } from '@/lib/seo'
+import { emailUrl, siteConfig } from '@/lib/site-config'
 
-export const metadata: Metadata = {
-  title: 'Términos y condiciones | Frannet',
-  description:
-    'Términos y condiciones del servicio de internet Frannet: contratación, uso del servicio, facturación y políticas.',
-}
+const termsTitle = 'Términos y condiciones del servicio de internet'
+const termsDescription =
+  'Consulta los términos del servicio de internet Frannet en Ecuador: contratación, fibra óptica, equipos, facturación, soporte, uso aceptable y datos personales.'
+
+export const metadata: Metadata = buildPageMetadata({
+  title: termsTitle,
+  description: termsDescription,
+  path: '/terminos',
+  keywords: ['términos servicio internet', 'contrato internet Ecuador', 'condiciones Frannet'],
+})
 
 const sections = [
   {
@@ -46,6 +54,15 @@ const sections = [
 export default function TerminosPage() {
   return (
     <div className="pt-24 md:pt-32">
+      <JsonLd
+        data={[
+          buildBreadcrumbJsonLd([
+            { name: 'Inicio', path: '/' },
+            { name: 'Términos y condiciones', path: '/terminos' },
+          ]),
+          buildWebPageJsonLd(termsTitle, termsDescription, '/terminos'),
+        ]}
+      />
       <section className="mx-auto max-w-3xl px-4 md:px-6">
         <Reveal>
           <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-sm font-medium text-primary">
@@ -78,8 +95,13 @@ export default function TerminosPage() {
           <div className="rounded-2xl border border-border bg-muted p-6">
             <p className="text-sm leading-relaxed text-muted-foreground">
               Para consultas sobre estos términos, escríbenos a{' '}
-              <strong className="text-secondary">legal@frannet.ec</strong>. Este documento es
-              referencial y podrá actualizarse conforme a la normativa vigente de la{' '}
+              <a
+                href={emailUrl(siteConfig.contact.legalEmail)}
+                className="font-semibold text-secondary hover:text-primary hover:underline"
+              >
+                {siteConfig.contact.legalEmail}
+              </a>
+              . Este documento es referencial y podrá actualizarse conforme a la normativa vigente de la{' '}
               <a
                 href="https://www.arcotel.gob.ec"
                 target="_blank"

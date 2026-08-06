@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useRef } from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
 
@@ -215,13 +216,15 @@ export function HeroScene() {
 
       {/* Centre router */}
       <div className="absolute inset-0 grid place-items-center">
-        <img
+        <Image
           data-centre
           src="/3d/router.png"
           alt="Router de fibra óptica Frannet"
+          width={1024}
+          height={1024}
+          sizes="(max-width: 768px) 52vw, 320px"
           className="w-[52%] max-w-[320px] drop-shadow-[0_40px_60px_rgba(8,25,35,0.22)] will-change-transform"
-          fetchPriority="high"
-          decoding="async"
+          priority
         />
       </div>
 
@@ -237,12 +240,13 @@ export function HeroScene() {
           className={`absolute ${o.position} ${o.z} ${o.size} will-change-transform`}
         >
           <div data-orbit className="will-change-transform">
-            <img
+            <Image
               src={o.src || '/placeholder.svg'}
               alt={o.alt}
+              width={1024}
+              height={1024}
+              sizes="(max-width: 768px) 30vw, 178px"
               className="w-full drop-shadow-[0_24px_36px_rgba(8,25,35,0.18)] will-change-transform"
-              loading="lazy"
-              decoding="async"
             />
           </div>
         </div>

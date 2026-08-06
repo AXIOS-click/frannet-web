@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'motion/react'
@@ -44,11 +45,14 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-18 md:px-6">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Frannet inicio">
-          <img
+          <Image
             src="/brand/frannet-icon.png"
             alt=""
             aria-hidden="true"
             data-brand-logo
+            width={830}
+            height={855}
+            sizes="36px"
             className="h-8 w-auto md:h-9"
           />
           <span className="flex flex-col leading-none">
@@ -63,7 +67,8 @@ export function SiteHeader() {
 
         <nav className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => {
-            const active = pathname === item.href
+            const active =
+              pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`))
             return (
               <Link
                 key={item.href}
@@ -121,7 +126,8 @@ export function SiteHeader() {
                   href={item.href}
                   className={cn(
                     'rounded-lg px-4 py-3 text-base font-medium transition-colors',
-                    pathname === item.href
+                    pathname === item.href ||
+                    (item.href !== '/' && pathname.startsWith(`${item.href}/`))
                       ? 'bg-accent text-primary'
                       : 'text-foreground/80 hover:bg-muted',
                   )}
