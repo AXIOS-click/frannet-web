@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --brand-red: #ed1c24;
+  --brand-red-dark: #c8151c;
+  --brand-navy: #081923;
+  --brand-navy-soft: #0f2836;
+
+  --background: #ffffff;
+  --foreground: #081923;
+
+  --card: #ffffff;
+  --card-foreground: #081923;
+
+  --popover: #ffffff;
+  --popover-foreground: #081923;
+
+  --primary: #ed1c24;
+  --primary-foreground: #ffffff;
+
+  --secondary: #081923;
+  --secondary-foreground: #ffffff;
+
+  --muted: #f4f6f8;
+  --muted-foreground: #5b6b75;
+
+  --accent: #fdecec;
+  --accent-foreground: #081923;
+
+  --destructive: #ed1c24;
+
+  --border: #e6eaed;
+  --input: #e6eaed;
+  --ring: #ed1c24;
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply bg-background;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-sans;
+  }
+  ::selection {
+    background: var(--brand-red);
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-grid {
+    background-image: radial-gradient(circle at 1px 1px, rgba(8, 25, 35, 0.06) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+  .brand-gradient-text {
+    background: linear-gradient(90deg, var(--brand-navy) 0%, var(--brand-red) 120%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Giant outlined display text (Pixelcore-style backdrop word) */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(8, 25, 35, 0.1);
+  }
+  .text-outline-red {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(237, 28, 36, 0.22);
+  }
+  /* Soft radial spotlight behind the 3D scene */
+  .hero-spotlight {
+    background: radial-gradient(
+      60% 60% at 50% 42%,
+      rgba(237, 28, 36, 0.1) 0%,
+      rgba(255, 255, 255, 0) 70%
+    );
+  }
+  .hero-floor {
+    background: radial-gradient(
+      45% 30% at 50% 100%,
+      rgba(8, 25, 35, 0.12) 0%,
+      rgba(255, 255, 255, 0) 70%
+    );
+  }
+
+  /* --- Native scroll-driven animations (GPU, off-main-thread, zero JS) --- */
+  /* Progressive enhancement: only run where supported and motion is allowed.
+     Elsewhere the content is simply visible. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sda {
+        animation: sda-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 32%;
+      }
+      .sda-zoom {
+        animation: sda-zoom linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 34%;
+      }
+      /* Parallax drift tied to page scroll for hero backdrop word */
+      .sda-parallax {
+        animation: sda-drift linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+  @keyframes sda-rise {
+    from {
+      opacity: 0;
+      transform: translateY(48px) scale(0.965);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes sda-zoom {
+    from {
+      opacity: 0;
+      transform: scale(0.86);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes sda-drift {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-90px);
+    }
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
