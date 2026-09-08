@@ -34,8 +34,11 @@ export default async function ProvinceOpenGraphImage({ params }: OpenGraphImageP
           {siteConfig.name}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', fontSize: 76, fontWeight: 800, lineHeight: 0.98 }}>
-            Planes de internet en {page?.province.label ?? 'Ecuador'}
+          <div style={{ display: 'flex', fontSize: 64, fontWeight: 800, lineHeight: 1.05 }}>
+            Planes de internet en {page?.province.locality ?? 'Ecuador'}
+          </div>
+          <div style={{ display: 'flex', marginTop: 20, fontSize: 32, color: '#d8e5eb' }}>
+            {page?.province.label ?? 'Frannet'}
           </div>
           <div style={{ display: 'flex', marginTop: 28, fontSize: 34, color: '#d8e5eb' }}>
             {speeds ? `${speeds} Mbps · Fibra óptica Frannet` : 'Fibra óptica Frannet'}

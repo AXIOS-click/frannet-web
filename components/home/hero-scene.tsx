@@ -218,13 +218,13 @@ export function HeroScene() {
       <div className="absolute inset-0 grid place-items-center">
         <Image
           data-centre
-          src="/3d/router.png"
-          alt="Router de fibra óptica Frannet"
-          width={1024}
-          height={1024}
-          sizes="(max-width: 768px) 52vw, 320px"
-          className="w-[52%] max-w-[320px] drop-shadow-[0_40px_60px_rgba(8,25,35,0.22)] will-change-transform"
-          priority
+          src="/images/router-white.png"
+          alt="Router blanco de cuatro antenas"
+          width={378}
+          height={480}
+          sizes="(max-width: 768px) 68vw, 378px"
+          className="h-auto w-[68%] max-w-[378px] drop-shadow-[0_40px_60px_rgba(8,25,35,0.22)] will-change-transform"
+          preload
         />
       </div>
 

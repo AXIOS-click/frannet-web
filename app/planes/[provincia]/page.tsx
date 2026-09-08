@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, Check, MapPin, MessageCircle, Wifi } from 'lucide-react'
 
+import { ScrollScene } from '@/components/scroll-scene'
 import { JsonLd } from '@/components/seo/json-ld'
 import {
   buildProvinceKeywords,
@@ -44,14 +45,14 @@ export async function generateMetadata({ params }: ProvincePageProps): Promise<M
   const description = buildProvinceMetaDescription(page)
 
   return buildPageMetadata({
-    title: `Planes de internet en ${page.province.label}`,
+    title: `Planes de internet en ${page.province.label} - ${page.province.locality}`,
     description,
     path: page.path,
     keywords: buildProvinceKeywords(page),
     images: [
       {
         url: `${page.path}/opengraph-image`,
-        alt: `Planes de internet Frannet en ${page.province.label}`,
+        alt: `Planes de internet Frannet en ${page.province.label} - ${page.province.locality}`,
       },
     ],
   })
@@ -66,7 +67,7 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
   const description = buildProvinceMetaDescription(page)
 
   return (
-    <div className="pt-24 md:pt-32">
+    <ScrollScene className="pt-24 md:pt-32">
       <JsonLd
         data={[
           buildBreadcrumbJsonLd([
@@ -75,7 +76,7 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
             { name: page.province.label, path: page.path },
           ]),
           buildWebPageJsonLd(
-            `Planes de internet en ${page.province.label}`,
+            `Planes de internet en ${page.province.label} - ${page.province.locality}`,
             description,
             page.path,
           ),
@@ -83,7 +84,7 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
         ]}
       />
 
-      <section className="relative overflow-hidden bg-secondary text-secondary-foreground">
+      <section className="relative overflow-hidden brand-panel bg-secondary text-secondary-foreground">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(237,28,36,0.24),transparent_38%)]" />
         <div className="relative mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
           <nav aria-label="Migas de pan" className="text-sm text-secondary-foreground/65">
@@ -94,7 +95,7 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
             <Link href="/planes" className="hover:text-primary">
               Planes
             </Link>{' '}
-            <span aria-hidden>/</span> <span>{page.province.label}</span>
+            <span aria-hidden>/</span> <span>{page.province.label} - {page.province.locality}</span>
           </nav>
 
           <div className="mt-8 max-w-3xl">
@@ -103,11 +104,11 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
               Fibra óptica en {page.province.region}
             </p>
             <h1 className="mt-3 text-balance text-4xl font-extrabold tracking-tight md:text-6xl">
-              Planes de internet en {page.province.label}
+              Planes de internet en {page.province.label} - {page.province.locality}
             </h1>
             <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-secondary-foreground/75">
               Compara velocidades y precios de Frannet para contratar internet de fibra óptica en{' '}
-              {page.province.label}. Consulta disponibilidad exacta en {page.province.capital} y tu
+              {page.province.label} - {page.province.locality}. Consulta disponibilidad exacta en {page.province.locality} y tu
               sector antes de agendar la instalación.
             </p>
           </div>
@@ -117,8 +118,8 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
       <section className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
         <div className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">Cobertura local</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-secondary md:text-4xl">
-            Internet para hogares y negocios de {page.province.label}
+          <h2 data-scroll-reveal className="mt-3 text-3xl font-bold tracking-tight text-secondary md:text-4xl">
+            Internet para hogares y negocios de {page.province.label} - {page.province.locality}
           </h2>
           <p className="mt-5 text-pretty text-lg leading-8 text-muted-foreground">
             {page.seo.localIntro}
@@ -128,7 +129,7 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {page.plans.map(({ plan, path }) => (
-            <article
+            <article data-scroll-reveal="card"
               key={path}
               className={`relative flex h-full flex-col rounded-3xl border p-6 ${
                 plan.highlight ? 'border-primary bg-accent' : 'border-border bg-card'
@@ -159,7 +160,7 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
                 href={path}
                 className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-secondary-foreground transition hover:bg-primary"
               >
-                Ver plan en {page.province.label}
+                Ver plan en {page.province.label} - {page.province.locality}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </article>
@@ -170,8 +171,8 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
       <section className="border-y border-border bg-muted">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-[1fr_auto] md:items-center md:px-6">
           <div>
-            <h2 className="text-3xl font-bold tracking-tight text-secondary">
-              Confirma cobertura en {page.province.capital}
+            <h2 data-scroll-reveal className="text-3xl font-bold tracking-tight text-secondary">
+              Confirma cobertura en {page.province.locality}
             </h2>
             <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
               Comparte tu sector por WhatsApp y el equipo de Frannet verificará factibilidad,
@@ -180,7 +181,7 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
           </div>
           <a
             href={whatsappUrl(
-              `Hola Frannet, quiero verificar cobertura de fibra óptica en ${page.province.label}.`,
+              `Hola Frannet, quiero verificar cobertura de fibra óptica en ${page.province.label} - ${page.province.locality}.`,
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -193,10 +194,10 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-14 text-sm leading-7 text-muted-foreground md:px-6">
-        <h2 className="text-2xl font-bold text-secondary">Información antes de contratar</h2>
+        <h2 data-scroll-reveal className="text-2xl font-bold text-secondary">Información antes de contratar</h2>
         <p className="mt-4">
           Los precios y beneficios publicados corresponden a la oferta configurada para{' '}
-          {page.province.label}. La disponibilidad final depende de la dirección y de la evaluación
+          {page.province.label} - {page.province.locality}. La disponibilidad final depende de la dirección y de la evaluación
           técnica. Revisa también los{' '}
           <Link href="/terminos" className="font-semibold text-primary hover:underline">
             términos del servicio
@@ -213,6 +214,6 @@ export default async function ProvincePlansPage({ params }: ProvincePageProps) {
           .
         </p>
       </section>
-    </div>
+    </ScrollScene>
   )
 }

@@ -8,12 +8,13 @@ import { SpeedBand } from '@/components/home/speed-band'
 import { ProvincesList } from '@/components/home/provinces-list'
 import { CoverageCta } from '@/components/home/coverage-cta'
 import { JsonLd } from '@/components/seo/json-ld'
-import { buildBreadcrumbJsonLd, buildPageMetadata, buildWebPageJsonLd } from '@/lib/seo'
+import { buildBreadcrumbJsonLd, buildPageMetadata, buildWebPageJsonLd, getCoverageAreasJsonLd } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
+import { ScrollScene } from '@/components/scroll-scene'
 
 const homeTitle = 'Frannet: internet de fibra óptica en Ecuador'
 const homeDescription =
-  'Internet de fibra óptica Frannet en Ecuador: planes de alta velocidad, WiFi 6 y soporte 24/7. Consulta cobertura y precios en tu provincia.'
+  'Internet de fibra óptica en Gualaquiza y San Carlos de las Minas. Planes de 300, 400 y 500 Mbps desde $20 al mes, con instalación gratuita.'
 
 export const metadata: Metadata = buildPageMetadata({
   title: homeTitle,
@@ -42,21 +43,20 @@ export default function HomePage() {
             description: homeDescription,
             serviceType: 'Servicio de internet de fibra óptica',
             provider: { '@id': `${siteConfig.url}#organization` },
-            areaServed: {
-              '@type': 'Country',
-              name: siteConfig.countryName,
-            },
+            areaServed: getCoverageAreasJsonLd(),
             url: siteConfig.url,
           },
         ]}
       />
-      <Hero />
-      <DeviceShowcase />
-      <ChannelsMarquee />
-      <Features />
-      <SpeedBand />
-      <ProvincesList />
-      <CoverageCta />
+      <ScrollScene>
+        <Hero />
+        <DeviceShowcase />
+        <ChannelsMarquee />
+        <Features />
+        <SpeedBand />
+        <ProvincesList />
+        <CoverageCta />
+      </ScrollScene>
     </>
   )
 }

@@ -34,7 +34,7 @@ export default async function PlanOpenGraphImage({ params }: OpenGraphImageProps
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 42, color: '#d8e5eb' }}>
-            Internet en {page?.province.label ?? 'Ecuador'}
+            Internet en {page?.province.locality ?? 'Ecuador'}
           </div>
           <div style={{ display: 'flex', marginTop: 16, fontSize: 78, fontWeight: 800, lineHeight: 0.98 }}>
             {page ? `${page.plan.name} · ${page.plan.speed} Mbps` : 'Internet de fibra óptica'}

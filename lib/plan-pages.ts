@@ -10,22 +10,22 @@ type ProvinceSeoContent = {
 
 const PROVINCE_SEO_CONTENT: Record<string, ProvinceSeoContent> = {
   'Morona Santiago': {
-    nearbyAreas: ['Macas', 'Sucúa', 'Gualaquiza'],
+    nearbyAreas: ['Gualaquiza'],
     localIntro:
-      'Una conexión estable ayuda a estudiar, trabajar, vender y comunicarse desde la Amazonía ecuatoriana. Frannet ofrece alternativas de fibra óptica pensadas para el ritmo digital de los hogares y negocios de Morona Santiago.',
+      'Una conexión estable ayuda a estudiar, trabajar, vender y comunicarse desde la Amazonía ecuatoriana. Frannet ofrece alternativas de fibra óptica pensadas para el ritmo digital de los hogares y negocios de Gualaquiza, Morona Santiago.',
     connectionUse:
       'Ideal para videollamadas, clases virtuales, streaming, juegos en línea y varios dispositivos conectados al mismo tiempo.',
     coverageNote:
-      'La instalación depende de una validación técnica de cobertura en Macas y en los demás sectores de Morona Santiago.',
+      'La instalación depende de una validación técnica de cobertura en Gualaquiza, Morona Santiago. La cobertura se limita a esta localidad.',
   },
   'Zamora Chinchipe': {
-    nearbyAreas: ['Zamora', 'Yantzaza', 'El Pangui'],
+    nearbyAreas: ['San Carlos de las Minas'],
     localIntro:
-      'Frannet acerca internet de fibra óptica a hogares y negocios de Zamora Chinchipe que necesitan una red rápida para estudiar, emprender, entretenerse y mantenerse conectados.',
+      'Frannet acerca internet de fibra óptica a hogares y negocios de San Carlos de las Minas, Zamora Chinchipe, que necesitan una red rápida para estudiar, emprender, entretenerse y mantenerse conectados.',
     connectionUse:
       'Una opción para teletrabajo, contenido en alta definición, reuniones virtuales, gaming y hogares con múltiples equipos WiFi.',
     coverageNote:
-      'La contratación está sujeta a una validación técnica de cobertura en Zamora y en los demás sectores de Zamora Chinchipe.',
+      'La contratación está sujeta a una validación técnica de cobertura en San Carlos de las Minas, Zamora Chinchipe. La cobertura se limita a esta localidad.',
   },
 }
 
@@ -116,12 +116,12 @@ export function buildProvinceKeywords(page: ProvincePage): string[] {
   const { province, seo } = page
 
   return [
-    `internet en ${province.label}`,
-    `fibra óptica ${province.label}`,
-    `planes de internet ${province.label}`,
-    `internet hogar ${province.label}`,
-    `proveedor de internet ${province.label}`,
-    `internet en ${province.capital}`,
+    `internet en ${province.label} - ${province.locality}`,
+    `fibra óptica ${province.label} - ${province.locality}`,
+    `planes de internet ${province.label} - ${province.locality}`,
+    `internet hogar ${province.label} - ${province.locality}`,
+    `proveedor de internet ${province.label} - ${province.locality}`,
+    `internet en ${province.locality}`,
     ...seo.nearbyAreas.map((area) => `internet en ${area}`),
   ]
 }
@@ -130,12 +130,12 @@ export function buildPlanKeywords(page: ProvincePlanPage): string[] {
   const { province, plan, seo } = page
 
   return [
-    `${plan.name} ${province.label}`,
-    `plan de internet ${plan.speed} Mbps ${province.label}`,
-    `internet fibra óptica ${province.label}`,
-    `internet hogar ${province.label}`,
-    `internet en ${province.capital}`,
-    `WiFi 6 ${province.label}`,
+    `${plan.name} ${province.label} - ${province.locality}`,
+    `plan de internet ${plan.speed} Mbps ${province.label} - ${province.locality}`,
+    `internet fibra óptica ${province.label} - ${province.locality}`,
+    `internet hogar ${province.label} - ${province.locality}`,
+    `internet en ${province.locality}`,
+    `conexión estable ${province.locality}`,
     ...seo.nearbyAreas.map((area) => `fibra óptica en ${area}`),
   ]
 }
@@ -145,12 +145,12 @@ export function buildProvinceMetaDescription(page: ProvincePage): string {
   const minimumSpeed = Math.min(...speeds)
   const maximumSpeed = Math.max(...speeds)
 
-  return `Compara planes de internet Frannet en ${page.province.label}, desde ${minimumSpeed} hasta ${maximumSpeed} Mbps. Fibra óptica, WiFi 6 y soporte 24/7. Consulta cobertura.`
+  return `Compara planes de internet Frannet en ${page.province.label} - ${page.province.locality}, desde ${minimumSpeed} hasta ${maximumSpeed} Mbps. Instalación gratuita, conexión estable y soporte técnico confiable. Consulta cobertura.`
 }
 
 export function buildPlanMetaDescription(page: ProvincePlanPage): string {
   const { plan, province } = page
   const featuredPerks = plan.perks.slice(0, 2).join(' e ').toLowerCase()
 
-  return `Plan ${plan.name} de ${plan.speed} Mbps en ${province.label} por $${plan.price}/mes, con ${featuredPerks}. Consulta cobertura Frannet en ${province.capital}.`
+  return `Plan ${plan.name} de ${plan.speed} Mbps en ${province.label} - ${province.locality} por $${plan.price}/mes, con ${featuredPerks}. Consulta cobertura Frannet en ${province.locality}.`
 }

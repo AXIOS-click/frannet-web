@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Check, Gauge, MapPin, MessageCircle, Router, ShieldCheck } from 'lucide-react'
 
+import { ScrollScene } from '@/components/scroll-scene'
 import { JsonLd } from '@/components/seo/json-ld'
 import {
   buildPlanKeywords,
@@ -47,14 +48,14 @@ export async function generateMetadata({ params }: PlanPageProps): Promise<Metad
   }
 
   return buildPageMetadata({
-    title: `${page.plan.name} ${page.plan.speed} Mbps en ${page.province.label}`,
+    title: `${page.plan.name} ${page.plan.speed} Mbps en ${page.province.label} - ${page.province.locality}`,
     description: buildPlanMetaDescription(page),
     path: page.path,
     keywords: buildPlanKeywords(page),
     images: [
       {
         url: `${page.path}/opengraph-image`,
-        alt: `${page.plan.name} de ${page.plan.speed} Mbps en ${page.province.label}`,
+        alt: `${page.plan.name} de ${page.plan.speed} Mbps en ${page.province.label} - ${page.province.locality}`,
       },
     ],
   })
@@ -65,11 +66,11 @@ function getPlanFaqs(page: NonNullable<ReturnType<typeof getProvincePlanPage>>) 
 
   return [
     {
-      question: `¿Cuánto cuesta el plan ${plan.name} en ${province.label}?`,
-      answer: `El plan ${plan.name} de ${plan.speed} Mbps está publicado por $${plan.price} al mes en ${province.label}. La contratación y cualquier costo aplicable se confirman después de validar la cobertura de la dirección.`,
+      question: `¿Cuánto cuesta el plan ${plan.name} en ${province.label} - ${province.locality}?`,
+      answer: `El plan ${plan.name} de ${plan.speed} Mbps está publicado por $${plan.price} al mes en ${province.label} - ${province.locality}. La contratación y cualquier costo aplicable se confirman después de validar la cobertura de la dirección.`,
     },
     {
-      question: `¿Hay cobertura de este plan en ${province.capital}?`,
+      question: `¿Hay cobertura de este plan en ${province.locality}?`,
       answer: seo.coverageNote,
     },
     {
@@ -95,7 +96,7 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
   const relatedPlans = provincePage?.plans.filter((item) => item.path !== page.path) ?? []
 
   return (
-    <div className="pt-24 md:pt-32">
+    <ScrollScene className="pt-24 md:pt-32">
       <JsonLd
         data={[
           buildBreadcrumbJsonLd([
@@ -105,7 +106,7 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
             { name: `${page.plan.name} ${page.plan.speed} Mbps`, path: page.path },
           ]),
           buildWebPageJsonLd(
-            `${page.plan.name} ${page.plan.speed} Mbps en ${page.province.label}`,
+            `${page.plan.name} ${page.plan.speed} Mbps en ${page.province.label} - ${page.province.locality}`,
             description,
             page.path,
           ),
@@ -114,7 +115,7 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
         ]}
       />
 
-      <section className="relative overflow-hidden bg-secondary text-secondary-foreground">
+      <section className="relative overflow-hidden brand-panel bg-secondary text-secondary-foreground">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_20%,rgba(237,28,36,0.28),transparent_32%)]" />
         <div className="relative mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
           <nav aria-label="Migas de pan" className="text-sm text-secondary-foreground/65">
@@ -123,7 +124,7 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
             </Link>{' '}
             <span aria-hidden>/</span>{' '}
             <Link href={`/planes/${page.provinceSlug}`} className="hover:text-primary">
-              {page.province.label}
+              {page.province.label} - {page.province.locality}
             </Link>{' '}
             <span aria-hidden>/</span> <span>{page.plan.name}</span>
           </nav>
@@ -132,13 +133,13 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
             <div>
               <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary">
                 <MapPin className="h-4 w-4" aria-hidden />
-                Internet en {page.province.label}
+                Internet en {page.province.label} - {page.province.locality}
               </p>
               <h1 className="mt-4 max-w-4xl text-balance text-4xl font-extrabold tracking-tight md:text-6xl">
-                {page.plan.name}: internet de {page.plan.speed} Mbps en {page.province.label}
+                {page.plan.name}: internet de {page.plan.speed} Mbps en {page.province.label} - {page.province.locality}
               </h1>
               <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-secondary-foreground/75">
-                Fibra óptica Frannet para conectar tu hogar o negocio en {page.province.label}, con
+                Fibra óptica Frannet para conectar tu hogar o negocio en {page.province.label} - {page.province.locality}, con
                 una velocidad diseñada para las actividades digitales de todos los días.
               </p>
             </div>
@@ -152,7 +153,7 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
               <p className="mt-3 text-xl font-bold text-primary">{page.plan.speed} Mbps</p>
               <a
                 href={whatsappUrl(
-                  `Hola Frannet, quiero contratar ${page.plan.name} de ${page.plan.speed} Mbps por $${page.plan.price}/mes en ${page.province.label}.`,
+                  `Hola Frannet, quiero contratar ${page.plan.name} de ${page.plan.speed} Mbps por $${page.plan.price}/mes en ${page.province.label} - ${page.province.locality}.`,
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -172,8 +173,8 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
             <p className="text-sm font-semibold uppercase tracking-wider text-primary">
               Detalles del plan
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-secondary md:text-4xl">
-              Fibra óptica de {page.plan.speed} Mbps para {page.province.label}
+            <h2 data-scroll-reveal className="mt-3 text-3xl font-bold tracking-tight text-secondary md:text-4xl">
+              Fibra óptica de {page.plan.speed} Mbps para {page.province.label} - {page.province.locality}
             </h2>
             <p className="mt-5 text-pretty leading-8 text-muted-foreground">
               {page.seo.localIntro} {page.seo.connectionUse}
@@ -184,21 +185,21 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <article className="rounded-2xl border border-border bg-card p-6">
+            <article data-scroll-reveal="card" className="rounded-2xl border border-border bg-card p-6">
               <Gauge className="h-7 w-7 text-primary" aria-hidden />
               <h3 className="mt-4 text-lg font-bold text-secondary">Velocidad del plan</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Hasta {page.plan.speed} Mbps para navegación, contenido, trabajo y estudio en línea.
               </p>
             </article>
-            <article className="rounded-2xl border border-border bg-card p-6">
+            <article data-scroll-reveal="card" className="rounded-2xl border border-border bg-card p-6">
               <Router className="h-7 w-7 text-primary" aria-hidden />
               <h3 className="mt-4 text-lg font-bold text-secondary">Conectividad WiFi</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Equipamiento y beneficios configurados para este plan de internet Frannet.
               </p>
             </article>
-            <article className="rounded-2xl border border-border bg-card p-6 sm:col-span-2">
+            <article data-scroll-reveal="card" className="rounded-2xl border border-border bg-card p-6 sm:col-span-2">
               <ShieldCheck className="h-7 w-7 text-primary" aria-hidden />
               <h3 className="mt-4 text-lg font-bold text-secondary">Beneficios incluidos</h3>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -219,12 +220,12 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">
             Preguntas frecuentes
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-secondary">
-            Antes de contratar este plan en {page.province.label}
+          <h2 data-scroll-reveal className="mt-3 text-3xl font-bold tracking-tight text-secondary">
+            Antes de contratar este plan en {page.province.label} - {page.province.locality}
           </h2>
           <div className="mt-8 space-y-4">
             {faqs.map((faq) => (
-              <article key={faq.question} className="rounded-2xl border border-border bg-background p-6">
+              <article data-scroll-reveal="card" key={faq.question} className="rounded-2xl border border-border bg-background p-6">
                 <h3 className="text-lg font-bold text-secondary">{faq.question}</h3>
                 <p className="mt-3 leading-7 text-muted-foreground">{faq.answer}</p>
               </article>
@@ -235,8 +236,8 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
 
       {relatedPlans.length ? (
         <section className="mx-auto max-w-6xl px-4 py-16 md:px-6">
-          <h2 className="text-3xl font-bold tracking-tight text-secondary">
-            Otros planes de internet en {page.province.label}
+          <h2 data-scroll-reveal className="text-3xl font-bold tracking-tight text-secondary">
+            Otros planes de internet en {page.province.label} - {page.province.locality}
           </h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {relatedPlans.map((related) => (
@@ -273,6 +274,6 @@ export default async function LocalPlanPage({ params }: PlanPageProps) {
         </a>
         .
       </div>
-    </div>
+    </ScrollScene>
   )
 }

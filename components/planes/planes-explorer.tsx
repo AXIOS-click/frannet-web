@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { AnimatePresence, motion } from 'motion/react'
+import { ScrollScene } from '@/components/scroll-scene'
 import { Check, MapPin, Star } from 'lucide-react'
 import { EcuadorMap } from './ecuador-map'
 import {
@@ -16,8 +16,8 @@ import { whatsappUrl } from '@/lib/site-config'
 import { WhatsAppGlyph } from '@/components/whatsapp-button'
 
 const LEGEND = [
-  { label: 'Disponible', color: MAP_COLORS.available },
-  { label: 'Próximamente', color: MAP_COLORS.unavailable },
+  { label: 'Cobertura en localidades indicadas', color: MAP_COLORS.available },
+  { label: 'Sin cobertura', color: MAP_COLORS.unavailable },
 ]
 
 export function PlanesExplorer() {
@@ -27,9 +27,9 @@ export function PlanesExplorer() {
   const plans = useMemo(() => (selected ? getPlansForProvince(selected) : []), [selected])
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+    <ScrollScene className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       {/* Map column */}
-      <div className="rounded-3xl border border-border bg-card p-4 md:p-6">
+      <div data-scroll-reveal className="self-start rounded-3xl border border-border bg-card p-4 md:p-6">
         <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2">
           {LEGEND.map((l) => (
             <span
@@ -46,6 +46,10 @@ export function PlanesExplorer() {
         </div>
 
         <EcuadorMap selected={selected} onSelect={setSelected} />
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          El mapa ubica las provincias de referencia. El servicio está disponible únicamente en
+          Gualaquiza y San Carlos de las Minas, previa validación de tu dirección.
+        </p>
 
         {/* mobile-friendly select (only available provinces) */}
         <div className="mt-4">
@@ -53,7 +57,7 @@ export function PlanesExplorer() {
             htmlFor="province-select"
             className="mb-1.5 block text-sm font-medium text-secondary"
           >
-            Elige tu provincia
+            Elige tu localidad
           </label>
           <select
             id="province-select"
@@ -65,14 +69,14 @@ export function PlanesExplorer() {
               .sort((a, b) => a.label.localeCompare(b.label))
               .map((p) => (
                 <option key={p.key} value={p.key}>
-                  {p.label}
+                  {p.label} - {p.locality}
                 </option>
               ))}
           </select>
           <p className="mt-2 text-xs text-muted-foreground">
-            Más provincias muy pronto. ¿No ves la tuya?{' '}
+            Cobertura solo en las dos localidades indicadas.{' '}
             <a
-              href={whatsappUrl('Hola Frannet, ¿cuándo tendrán cobertura en mi provincia?')}
+              href={whatsappUrl('Hola Frannet, quiero consultar cobertura en mi dirección.')}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-primary hover:underline"
@@ -86,42 +90,36 @@ export function PlanesExplorer() {
 
       {/* Plans column */}
       <div>
-        <AnimatePresence mode="wait">
-          <motion.div
+          <ScrollScene
             key={selected ?? 'empty'}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             {province ? (
               <>
-                <div className="flex items-center gap-2 text-primary">
+                <div data-scroll-reveal className="flex items-center gap-2 text-primary">
                   <MapPin className="h-5 w-5" />
                   <span className="text-sm font-semibold uppercase tracking-wider">
                     {province.region}
                   </span>
                 </div>
-                <h2 className="mt-2 text-3xl font-bold text-secondary">
-                  Planes en {province.label}
+                <h2 data-scroll-reveal className="mt-2 text-3xl font-bold text-secondary">
+                  Planes en {province.label} - {province.locality}
                 </h2>
-                <p className="mt-1 text-muted-foreground">
-                  Capital: {province.capital} · Instalación en 24-48h
+                <p data-scroll-reveal className="mt-1 text-muted-foreground">
+                  Mismos planes y precios en ambas localidades. Instalación gratuita.
                 </p>
 
                 <div className="mt-6 space-y-4">
                   {plans.map((plan, i) => (
-                    <motion.div
+                    <div
                       key={plan.name}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.4, delay: i * 0.08 }}
+                      data-scroll-reveal="card"
+                      data-scroll-delay={i * 0.08}
                       className={`relative overflow-hidden rounded-2xl border p-5 transition-shadow hover:shadow-[0_20px_50px_-30px_rgba(8,25,35,0.4)] ${
                         plan.highlight ? 'border-primary bg-accent' : 'border-border bg-card'
                       }`}
                     >
                       {plan.highlight && (
-                        <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                        <span className="mb-3 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
                           <Star className="h-3 w-3" />
                           Más popular
                         </span>
@@ -142,7 +140,7 @@ export function PlanesExplorer() {
                           <p className="text-xs text-muted-foreground">/ mes</p>
                         </div>
                       </div>
-                      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                      <ul className="mt-4 grid gap-2">
                         {plan.perks.map((perk) => (
                           <li
                             key={perk}
@@ -155,7 +153,7 @@ export function PlanesExplorer() {
                       </ul>
                       <a
                         href={whatsappUrl(
-                          `Hola Frannet, quiero contratar el plan ${plan.name} (${plan.speed} Mbps por $${plan.price}/mes) en ${province.label}.`,
+                          `Hola Frannet, quiero contratar el plan ${plan.name} (${plan.speed} Mbps por $${plan.price}/mes) en ${province.label} - ${province.locality}.`,
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -172,22 +170,21 @@ export function PlanesExplorer() {
                         href={`/planes/${toSlug(province.label)}/${toSlug(plan.name)}`}
                         className="mt-3 inline-flex w-full items-center justify-center text-sm font-semibold text-primary hover:underline"
                       >
-                        Ver todos los detalles en {province.label}
+                        Ver todos los detalles en {province.label} - {province.locality}
                       </Link>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </>
             ) : (
               <div className="flex h-full min-h-[300px] items-center justify-center rounded-3xl border border-dashed border-border p-8 text-center">
                 <p className="text-muted-foreground">
-                  Selecciona una provincia disponible en el mapa para ver los planes.
+                  Selecciona una localidad disponible en el mapa para ver los planes.
                 </p>
               </div>
             )}
-          </motion.div>
-        </AnimatePresence>
+          </ScrollScene>
       </div>
-    </div>
+    </ScrollScene>
   )
 }

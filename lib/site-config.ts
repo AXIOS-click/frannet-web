@@ -42,7 +42,7 @@ export const siteConfig = {
   legalName: 'Frannet',
   tagline: 'Te conectamos al mundo',
   description:
-    'Frannet ofrece planes de internet de fibra óptica para hogares y negocios en Ecuador, con velocidades de hasta 1 Gbps, WiFi 6 y soporte técnico 24/7.',
+    'Frannet ofrece internet de fibra óptica para hogares y negocios en Gualaquiza (Morona Santiago) y San Carlos de las Minas (Zamora Chinchipe), con planes de 300, 400 y 500 Mbps desde $20 al mes.',
   url: withHttps(configuredSiteUrl || 'https://frannet.ec'),
   locale: 'es_EC',
   language: 'es-EC',
@@ -63,7 +63,7 @@ export const siteConfig = {
     supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'soporte@frannet.ec',
     legalEmail: process.env.NEXT_PUBLIC_LEGAL_EMAIL || 'legal@frannet.ec',
     securityEmail: process.env.NEXT_PUBLIC_SECURITY_EMAIL || 'seguridad@frannet.ec',
-    address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS || 'Ecuador · Cobertura en expansión',
+    address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS || 'Gualaquiza · San Carlos de las Minas',
     whatsappDefaultMessage:
       process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE ||
       'Hola Frannet 👋, quiero información para contratar internet.',
@@ -79,7 +79,7 @@ export const brandKeywords = [
   'internet para hogar',
   'internet en Ecuador',
   'fibra óptica Ecuador',
-  'internet WiFi 6',
+  'internet en Gualaquiza',
   'proveedor de internet Ecuador',
 ] as const
 

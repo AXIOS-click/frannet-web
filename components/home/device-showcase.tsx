@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { Play, Tv, Wifi, Zap } from 'lucide-react'
-import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { gsap, useGSAP } from '@/lib/gsap'
 
 const screenTiles = [
   { title: 'Cine 4K', tone: 'primary' },
@@ -112,7 +112,6 @@ export function DeviceShowcase() {
         },
       })
 
-      return () => ScrollTrigger.getAll().forEach((t) => t.kill())
     },
     { scope: root },
   )
@@ -125,7 +124,7 @@ export function DeviceShowcase() {
       />
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 md:grid-cols-2 md:px-6">
         {/* Copy */}
-        <div data-anim="copy" className="order-2 md:order-1">
+        <div data-scroll-reveal data-anim="copy" className="order-2 md:order-1">
           <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-sm font-medium text-primary">
             <Tv className="h-4 w-4" />
             Entretenimiento sin límites

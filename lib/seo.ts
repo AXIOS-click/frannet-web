@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import type { ProvincePage, ProvincePlanPage } from '@/lib/plan-pages'
+import { getAvailableProvinces } from '@/lib/plans'
 import { brandKeywords, siteConfig } from '@/lib/site-config'
 
 type SeoImage = {
@@ -94,12 +95,23 @@ export function buildPageMetadata({
   }
 }
 
+export function getCoverageAreasJsonLd() {
+  return getAvailableProvinces().map((province) => ({
+    '@type': 'Place',
+    name: province.locality,
+    containedInPlace: {
+      '@type': 'AdministrativeArea',
+      name: province.label,
+    },
+  }))
+}
+
 export function buildOrganizationJsonLd() {
   const contactPoint = {
     '@type': 'ContactPoint',
     contactType: 'customer service',
     availableLanguage: ['es'],
-    areaServed: siteConfig.countryCode,
+    areaServed: getCoverageAreasJsonLd(),
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.phoneNumber || undefined,
     url: `https://wa.me/${siteConfig.contact.whatsappNumber}`,
@@ -123,10 +135,7 @@ export function buildOrganizationJsonLd() {
       '@type': 'PostalAddress',
       addressCountry: siteConfig.countryCode,
     },
-    areaServed: {
-      '@type': 'Country',
-      name: siteConfig.countryName,
-    },
+    areaServed: getCoverageAreasJsonLd(),
     sameAs: siteConfig.socialLinks.map((item) => item.href),
     contactPoint,
   }
@@ -179,7 +188,7 @@ export function buildProvinceOfferCatalogJsonLd(page: ProvincePage) {
   return {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
-    name: `Planes de internet Frannet en ${page.province.label}`,
+    name: `Planes de internet Frannet en ${page.province.label} - ${page.province.locality}`,
     url: toAbsoluteUrl(page.path),
     itemListElement: page.plans.map(({ plan, path }) => ({
       '@type': 'Offer',
@@ -190,10 +199,10 @@ export function buildProvinceOfferCatalogJsonLd(page: ProvincePage) {
       availability: 'https://schema.org/LimitedAvailability',
       eligibleRegion: {
         '@type': 'AdministrativeArea',
-        name: page.province.label,
+        name: page.province.locality,
         containedInPlace: {
-          '@type': 'Country',
-          name: siteConfig.countryName,
+          '@type': 'AdministrativeArea',
+          name: page.province.label,
         },
       },
     })),
@@ -207,18 +216,18 @@ export function buildPlanServiceJsonLd(page: ProvincePlanPage) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${toAbsoluteUrl(path)}#service`,
-    name: `${plan.name} ${plan.speed} Mbps en ${province.label}`,
-    description: `Plan de internet de fibra óptica de ${plan.speed} Mbps para hogares y negocios en ${province.label}.`,
+    name: `${plan.name} ${plan.speed} Mbps en ${province.label} - ${province.locality}`,
+    description: `Plan de internet de fibra óptica de ${plan.speed} Mbps para hogares y negocios en ${province.label} - ${province.locality}.`,
     serviceType: 'Servicio de internet de fibra óptica',
     category: siteConfig.category,
     url: toAbsoluteUrl(path),
     provider: { '@id': `${siteConfig.url}#organization` },
     areaServed: {
       '@type': 'AdministrativeArea',
-      name: province.label,
+      name: province.locality,
       containedInPlace: {
-        '@type': 'Country',
-        name: siteConfig.countryName,
+        '@type': 'AdministrativeArea',
+        name: province.label,
       },
     },
     termsOfService: toAbsoluteUrl('/terminos'),

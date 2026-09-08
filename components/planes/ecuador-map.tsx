@@ -36,7 +36,7 @@ function useGeoPaths() {
       const known = PROVINCES.find((p) => p.key === f.properties.name)
       return {
         key: f.properties.name as string,
-        label: known?.label ?? (f.properties.name as string),
+        label: known?.locality ? `${known.label} - ${known.locality}` : known?.label ?? (f.properties.name as string),
         available: isProvinceAvailable(f.properties.name as string),
         d: path(f as unknown as GeoJSON.GeoJSON) ?? '',
         centroid: path.centroid(f as unknown as GeoJSON.GeoJSON),
@@ -76,7 +76,7 @@ export function EcuadorMap({
               <motion.path
                 key={p.key}
                 d={p.d}
-                aria-label={`${p.label} (próximamente)`}
+                aria-label={`${p.label} (sin cobertura)`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.4, delay: i * 0.015 }}
@@ -167,7 +167,7 @@ export function EcuadorMap({
         <div className="pointer-events-none absolute left-4 top-4 rounded-xl border border-border bg-background/95 px-4 py-2 shadow-sm backdrop-blur">
           <p className="text-sm font-semibold text-secondary">{active.label}</p>
           <p className="text-xs text-muted-foreground">
-            {activeAvailable ? `${active.capital} · Disponible` : 'Próximamente'}
+            {activeAvailable ? `${active.locality} · Cobertura local` : 'Sin cobertura'}
           </p>
         </div>
       )}

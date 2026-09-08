@@ -1,16 +1,17 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView } from 'motion/react'
+import { useInView, useReducedMotion } from 'motion/react'
 import { Gauge } from 'lucide-react'
 
 function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.6 })
   const [value, setValue] = useState(0)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
-    if (!inView) return
+    if (!inView || reduce) return
     let raf = 0
     const start = performance.now()
     const duration = 1400
@@ -22,26 +23,26 @@ function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [inView, to])
+  }, [inView, to, reduce])
 
   return (
     <span ref={ref}>
-      {value}
+      {reduce ? to : value}
       {suffix}
     </span>
   )
 }
 
 const stats = [
-  { to: 99, suffix: '.9%', label: 'Uptime garantizado' },
-  { to: 1000, suffix: ' Mbps', label: 'Velocidad tope' },
-  { to: 24, suffix: '', label: 'Provincias cubiertas' },
-  { to: 15, suffix: ' min', label: 'Instalación express' },
+  { to: 3, suffix: '', label: 'Planes para elegir' },
+  { to: 500, suffix: ' Mbps', label: 'Velocidad tope' },
+  { to: 2, suffix: '', label: 'Localidades con cobertura' },
+  { to: 0, suffix: ' USD', label: 'Costo de instalación' },
 ]
 
 export function SpeedBand() {
   return (
-    <section className="relative overflow-hidden bg-secondary py-20 text-secondary-foreground md:py-24">
+    <section className="relative overflow-hidden brand-panel bg-secondary py-20 text-secondary-foreground md:py-24">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.15]"
@@ -52,7 +53,7 @@ export function SpeedBand() {
         }}
       />
       <div className="relative mx-auto max-w-6xl px-4 md:px-6">
-        <div className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
+        <div data-scroll-reveal className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 px-3 py-1 text-sm font-medium text-primary">
               <Gauge className="h-4 w-4" />
@@ -72,20 +73,19 @@ export function SpeedBand() {
           </a>
         </div>
 
+        <div data-scroll-line aria-hidden className="mt-10 h-px bg-gradient-to-r from-primary via-primary/50 to-transparent" />
         <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
           {stats.map((s, i) => (
-            <motion.div
+            <div
               key={s.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+              data-scroll-reveal="card"
+              data-scroll-delay={i * 0.1}
             >
               <p className="text-4xl font-extrabold text-primary md:text-5xl">
                 <Counter to={s.to} suffix={s.suffix} />
               </p>
               <p className="mt-2 text-sm text-secondary-foreground/70">{s.label}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

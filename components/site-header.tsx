@@ -7,6 +7,8 @@ import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { ThemeToggle } from '@/components/theme-toggle'
+import { ScrollProgress } from '@/components/scroll-progress'
 
 const navItems = [
   { label: 'Inicio', href: '/' },
@@ -43,6 +45,7 @@ export function SiteHeader() {
           : 'border-b border-transparent bg-background/40 backdrop-blur-sm',
       )}
     >
+      <ScrollProgress />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-18 md:px-6">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Frannet inicio">
           <Image
@@ -92,6 +95,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link
             href="/planes"
             className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-[var(--brand-red-dark)] md:inline-flex"

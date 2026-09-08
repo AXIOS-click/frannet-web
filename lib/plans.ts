@@ -13,6 +13,7 @@ export type ProvinceInfo = {
   key: string
   label: string
   capital: string
+  locality?: string
   region: Region
 }
 
@@ -32,7 +33,7 @@ export const PROVINCES: ProvinceInfo[] = [
   { key: 'Loja', label: 'Loja', capital: 'Loja', region: 'Sierra' },
   { key: 'Los Rios', label: 'Los Ríos', capital: 'Babahoyo', region: 'Costa' },
   { key: 'Manabi', label: 'Manabí', capital: 'Portoviejo', region: 'Costa' },
-  { key: 'Morona Santiago', label: 'Morona Santiago', capital: 'Macas', region: 'Amazonía' },
+  { key: 'Morona Santiago', label: 'Morona Santiago', capital: 'Macas', locality: 'Gualaquiza', region: 'Amazonía' },
   { key: 'Napo', label: 'Napo', capital: 'Tena', region: 'Amazonía' },
   { key: 'Orellana', label: 'Orellana', capital: 'Puerto Francisco de Orellana', region: 'Amazonía' },
   { key: 'Pastaza', label: 'Pastaza', capital: 'Puyo', region: 'Amazonía' },
@@ -46,7 +47,7 @@ export const PROVINCES: ProvinceInfo[] = [
   },
   { key: 'Sucumbios', label: 'Sucumbíos', capital: 'Nueva Loja', region: 'Amazonía' },
   { key: 'Tungurahua', label: 'Tungurahua', capital: 'Ambato', region: 'Sierra' },
-  { key: 'Zamora Chinchipe', label: 'Zamora Chinchipe', capital: 'Zamora', region: 'Amazonía' },
+  { key: 'Zamora Chinchipe', label: 'Zamora Chinchipe', capital: 'Zamora', locality: 'San Carlos de las Minas', region: 'Amazonía' },
 ]
 
 /**
@@ -60,65 +61,30 @@ export const PROVINCES: ProvinceInfo[] = [
  */
 export const AVAILABLE_PROVINCES: string[] = ['Morona Santiago', 'Zamora Chinchipe']
 
-/**
- * ============================================================
- *  PLANES POR PROVINCIA — EDITABLE
- * ============================================================
- *  Cada provincia disponible tiene su propia lista de planes.
- *  Puedes cambiar nombre, velocidad (Mbps), precio (USD/mes),
- *  beneficios y marcar uno como "highlight" (Más popular).
- * ============================================================
- */
+/** La misma oferta y beneficios en las dos localidades con cobertura. */
+const PLAN_PERKS = [
+  'Instalación gratuita',
+  'Conexión estable',
+  'Soporte técnico confiable',
+  'Navega, trabaja y disfruta sin interrupciones',
+]
+
+export const SHARED_PLANS: Plan[] = [
+  { name: 'Frannet Hogar', speed: 300, price: 20, perks: PLAN_PERKS },
+  { name: 'Frannet Pro', speed: 400, price: 25, highlight: true, perks: PLAN_PERKS },
+  { name: 'Frannet Max', speed: 500, price: 30, perks: PLAN_PERKS },
+]
+
 export const PROVINCE_PLANS: Record<string, Plan[]> = {
-  'Morona Santiago': [
-    {
-      name: 'Frannet Hogar',
-      speed: 300,
-      price: 22,
-      perks: ['WiFi 6 incluido', 'Instalación gratis', 'Soporte 24/7'],
-    },
-    {
-      name: 'Frannet Pro',
-      speed: 600,
-      price: 30,
-      highlight: true,
-      perks: ['WiFi 6 mesh', 'IP dinámica', 'Netflix + Prime 3 meses', 'Soporte prioritario'],
-    },
-    {
-      name: 'Frannet Max',
-      speed: 1000,
-      price: 42,
-      perks: ['WiFi 6 mesh x2', 'IP fija opcional', 'Streaming ilimitado', 'Técnico dedicado'],
-    },
-  ],
-  'Zamora Chinchipe': [
-    {
-      name: 'Frannet Hogar',
-      speed: 250,
-      price: 23,
-      perks: ['WiFi 6 incluido', 'Instalación gratis', 'Soporte 24/7'],
-    },
-    {
-      name: 'Frannet Pro',
-      speed: 500,
-      price: 31,
-      highlight: true,
-      perks: ['WiFi 6 mesh', 'IP dinámica', 'Netflix + Prime 3 meses', 'Soporte prioritario'],
-    },
-    {
-      name: 'Frannet Max',
-      speed: 900,
-      price: 44,
-      perks: ['WiFi 6 mesh x2', 'IP fija opcional', 'Streaming ilimitado', 'Técnico dedicado'],
-    },
-  ],
+  'Morona Santiago': SHARED_PLANS,
+  'Zamora Chinchipe': SHARED_PLANS,
 }
 
 /** Colores del mapa según disponibilidad. */
 export const MAP_COLORS = {
   available: '#ed1c24', // rojo corporativo
-  unavailable: '#eef1f3', // gris muy claro (próximamente)
-  border: '#cfd6da',
+  unavailable: 'var(--map-unavailable)', // sin cobertura
+  border: 'var(--map-border)',
 } as const
 
 export function isProvinceAvailable(key: string): boolean {

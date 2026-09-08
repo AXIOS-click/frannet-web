@@ -34,15 +34,15 @@ const features: Feature[] = [
   },
   {
     icon: Router,
-    title: 'Router WiFi 6',
+    title: 'Conexión estable',
     desc: 'Equipos de última generación para que la señal llegue potente a cada rincón.',
     span: 'lg:col-span-2',
-    image: '/3d/router.png',
+    image: '/images/router-white.png',
   },
   {
     icon: Headphones,
-    title: 'Soporte 24/7',
-    desc: 'Un equipo técnico real, disponible todos los días del año cuando más lo necesitas.',
+    title: 'Soporte confiable',
+    desc: 'Un equipo técnico cercano para ayudarte a mantener tu conexión.',
     span: 'lg:col-span-2',
   },
   {
@@ -59,8 +59,8 @@ const features: Feature[] = [
   },
   {
     icon: Globe2,
-    title: 'Cobertura en expansión',
-    desc: 'Ampliamos nuestra red de fibra óptica provincia por provincia en el Ecuador.',
+    title: 'Cobertura local',
+    desc: 'Fibra óptica en Gualaquiza y San Carlos de las Minas.',
     span: 'lg:col-span-2',
     image: '/3d/globe.png',
   },
@@ -84,14 +84,16 @@ export function Features() {
 
       {/* Bento grid: stacks on mobile, asymmetric on desktop */}
       <div className="mt-12 grid auto-rows-[minmax(150px,auto)] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
-        {features.map((f) => {
+        {features.map((f, index) => {
           const isDark = f.tone === 'dark'
           return (
             <article
               key={f.title}
-              className={`sda group relative flex flex-col overflow-hidden rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1 ${f.span} ${
+              data-scroll-reveal="card"
+              data-scroll-delay={(index % 3) * 0.1}
+              className={`group relative flex flex-col overflow-hidden rounded-3xl border p-6 transition-[border-color,box-shadow] duration-300 ${f.span} ${
                 isDark
-                  ? 'border-secondary bg-secondary text-secondary-foreground hover:shadow-[0_30px_70px_-40px_rgba(8,25,35,0.9)]'
+                  ? 'border-secondary brand-panel bg-secondary text-secondary-foreground hover:shadow-[0_30px_70px_-40px_rgba(8,25,35,0.9)]'
                   : 'border-border bg-card hover:border-primary/40 hover:shadow-[0_24px_60px_-36px_rgba(237,28,36,0.5)]'
               }`}
             >
@@ -131,8 +133,8 @@ export function Features() {
                   src={f.image || '/placeholder.svg'}
                   alt=""
                   aria-hidden
-                  width={1024}
-                  height={1024}
+                  width={f.image === '/images/router-white.png' ? 378 : 1024}
+                  height={f.image === '/images/router-white.png' ? 480 : 1024}
                   sizes={isDark ? '(max-width: 768px) 160px, 208px' : '96px'}
                   className={`pointer-events-none absolute select-none drop-shadow-[0_24px_36px_rgba(8,25,35,0.22)] will-change-transform ${
                     isDark

@@ -23,6 +23,7 @@ export function Hero() {
       {/* Giant outlined backdrop word */}
       <div
         aria-hidden
+        data-scroll-drift="-70"
         className="pointer-events-none absolute inset-x-0 bottom-[8%] flex justify-center overflow-hidden"
       >
         <span className="select-none whitespace-nowrap font-sans text-[26vw] font-extrabold leading-none tracking-tighter text-outline md:text-[20vw]">
@@ -57,8 +58,8 @@ export function Hero() {
             variants={item}
             className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground"
           >
-            Planes de internet de fibra óptica, estabilidad real, WiFi 6 y soporte 24/7. Consulta
-            la cobertura Frannet disponible en tu provincia.
+            Internet de fibra óptica desde $20 al mes, con instalación gratuita y soporte técnico
+            confiable. Disponibles en Gualaquiza y San Carlos de las Minas.
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
@@ -80,11 +81,11 @@ export function Hero() {
             </Link>
           </motion.div>
 
-          <motion.div variants={item} className="mt-10 flex items-center gap-8">
+          <motion.div variants={item} className="mt-10 flex flex-wrap items-center gap-6">
             {[
-              { value: '1 Gbps', label: 'Velocidad máx.' },
-              { value: '24/7', label: 'Soporte técnico' },
-              { value: 'WiFi 6', label: 'Tecnología incluida' },
+              { value: '500 Mbps', label: 'Velocidad máx.' },
+              { value: '$20', label: 'Planes desde / mes' },
+              { value: 'Gratis', label: 'Instalación' },
             ].map((stat) => (
               <div key={stat.label}>
                 <p className="text-2xl font-bold text-secondary">{stat.value}</p>
@@ -95,7 +96,7 @@ export function Hero() {
         </motion.div>
 
         {/* Floating 3D scene */}
-        <div className="relative z-0">
+        <div data-scroll-drift="55" className="relative z-0">
           <HeroScene />
         </div>
       </div>

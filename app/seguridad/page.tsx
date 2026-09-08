@@ -100,7 +100,7 @@ export default function SeguridadPage() {
         ]}
       />
       {/* Hero */}
-      <section className="relative overflow-hidden bg-secondary text-secondary-foreground">
+      <section className="relative overflow-hidden brand-panel bg-secondary text-secondary-foreground">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-[0.12]"
